@@ -16,15 +16,14 @@ class ProfileHeader extends StatelessWidget {
           children: [
             
             _InfoNumber(title: "tasks", value: tasks.length.toString()),
-            const _ProfileImage(),
+            const Expanded(child: _ProfileImage()),
             _InfoNumber(
               title: "progress",
               value:
-                  tasks.length > 0 ? (tasks.where((task) => task.isCompleted).length /
+                  tasks.isNotEmpty ? '${(tasks.where((task) => task.isCompleted).length /
                           tasks.length *
                           100)
-                      .toStringAsFixed(0) +
-                  '%'
+                      .toStringAsFixed(0)}%'
                   : '0%',
             ),
           ],

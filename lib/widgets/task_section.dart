@@ -43,71 +43,67 @@ class TaskSection extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          if (tasks.isEmpty)
-            const Text("No tasks yet", style: TextStyle(color: Colors.white70)),
-
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: tasks.length,
-            itemBuilder: (context, index) {
-              final task = tasks[index];
-              return Container(
-                margin: const EdgeInsets.symmetric(vertical: 8),
-                padding: const EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          task.title,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+          Expanded(
+            child: tasks.isEmpty
+                ? const Center(
+                    child: Text(
+                      "No tasks yet",
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: tasks.length,
+                    itemBuilder: (context, index) {
+                      final task = tasks[index];
+                      return Container(
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        padding: const EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        const SizedBox(height: 5),
-                        Row(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              task.date.toLocal().toString().split(' ')[0],
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
-                              ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  task.title,
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  '${task.date.toLocal().toString().split(' ')[0]} '
+                                  '${task.startTime.hour.toString().padLeft(2, '0')}:${task.startTime.minute.toString().padLeft(2, '0')}',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 10),
-                            Text(
-                              task.startTime.hour.toString().padLeft(2, '0') + ':' +
-                              task.startTime.minute.toString().padLeft(2,'0'),
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey,
+                            GestureDetector(
+                              onTap: () {
+                                context.read<TaskProvider>().toggleCompletion(
+                                  task.id,
+                                );
+                              },
+                              child: Icon(
+                                Icons.check_circle,
+                                color: task.isCompleted
+                                    ? Colors.green
+                                    : Colors.grey,
                               ),
                             ),
                           ],
                         ),
-                      ],
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        context.read<TaskProvider>().toggleCompletion(task.id);
-                      },
-                      child: Icon(
-                        Icons.check_circle,
-                        color: task.isCompleted ? Colors.green : Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+                      );
+                    },
+                  ),
           ),
         ],
       ),

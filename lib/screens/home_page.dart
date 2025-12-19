@@ -12,10 +12,11 @@ class HomePage extends StatelessWidget {
         children: const [
           SizedBox(height: 40),
           ProfileHeader(),
-          SizedBox(height: 40),
-          Expanded(child: TaskSection()), // <-- THIS FIXES THE BOTTOM GAP
+          SizedBox(height: 20),
+          Expanded(child: TaskSection()), // CORRECT usage
         ],
       ),
     );
   }
 }
+
